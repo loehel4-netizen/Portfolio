@@ -1,0 +1,25 @@
+.cursor{will-change:transform;mix-blend-mode:difference;opacity:0;pointer-events:none;z-index:90;transition:opacity .25s;position:fixed;top:0;left:0}
+.cursor.is-on{opacity:1}
+.cursor-dot{height:1.75rem;transition:width .4s var(--ease), height .4s var(--ease), margin .4s var(--ease), background .25s ease, border-color .25s ease;border:1px solid #fff;border-radius:50%;justify-content:center;align-items:center;width:1.75rem;margin:-.875rem 0 0 -.875rem;display:flex}
+.cursor-dot span{color:var(--ink);opacity:0;font-size:.85rem;font-weight:600;transition:opacity .2s}
+.cursor.is-link .cursor-dot{background:#fff;width:3.25rem;height:3.25rem;margin:-1.625rem 0 0 -1.625rem}
+.cursor.is-label{mix-blend-mode:normal}
+.cursor.is-label .cursor-dot{background:var(--orange);border-color:#0000;width:5.5rem;height:5.5rem;margin:-2.75rem 0 0 -2.75rem}
+.cursor.is-label .cursor-dot span{opacity:1;transition-delay:.12s}
+.cursor.is-label .cursor-dot{background:transparent;border:1px solid #ffffffd9;box-shadow:none;width:10rem;height:10rem;margin:-5rem 0 0 -5rem}
+.cursor-dot{position:relative}
+.lens{position:absolute;inset:0;border-radius:50%;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.cursor.is-label .lens{opacity:1}
+.cursor.is-invert .cursor-dot{box-shadow:none;width:11rem;height:11rem;margin:-5.5rem 0 0 -5.5rem}
+.cursor.is-invert .cursor-dot,.cursor.is-inv-out .cursor-dot{background:#fff0;border-color:#0000;-webkit-backdrop-filter:invert(1) grayscale(1) contrast(1.4);backdrop-filter:invert(1) grayscale(1) contrast(1.4)}
+.cursor.is-inv-out{mix-blend-mode:normal}
+.cursor.is-inv-out .cursor-dot{transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background .25s ease,border-color .25s ease,-webkit-backdrop-filter .6s ease,backdrop-filter .6s ease}
+.cursor.is-inv-fade .cursor-dot{-webkit-backdrop-filter:invert(0) grayscale(0) contrast(1);backdrop-filter:invert(0) grayscale(0) contrast(1)}
+.cursor.is-invert .lens{display:none}
+html.lens-hide,html.lens-hide *{cursor:none!important}
+.lens{isolation:isolate}
+.lens-clone{position:absolute!important;left:0;top:0;margin:0;transform-origin:0 0;clip-path:none!important;transition:none!important;pointer-events:none}
+@media (hover:hover) and (pointer:fine){
+  html.has-cursor [data-cursor]{cursor:none}
+  html.has-cursor .project-view{display:none}
+}

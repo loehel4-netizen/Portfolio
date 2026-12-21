@@ -1,0 +1,21 @@
+.loader{background:var(--ink);color:var(--paper);transition:transform 1s var(--ease-io) .35s,border-radius 1s var(--ease-io) .35s;z-index:100;justify-content:center;align-items:center;display:flex;position:fixed;inset:0;overflow:hidden;will-change:transform}
+.loader.is-leaving{border-radius:0 0 50% 50%/0 0 14vh 14vh;transform:translateY(-100%);pointer-events:none}
+.loader-brand,.loader-meta,.loader-foot,.loader-stage{transition:opacity .45s ease,transform .6s var(--ease)}
+.loader.is-leaving .loader-brand,.loader.is-leaving .loader-meta,.loader.is-leaving .loader-foot,.loader.is-leaving .loader-stage{opacity:0;transform:scale(.94)}
+.loader-brand{letter-spacing:-.04em;font-size:1.35rem;font-weight:600;position:absolute;top:1.7rem;left:3.2vw}
+.loader-brand span{color:var(--orange)}
+.loader-meta{letter-spacing:.1em;text-transform:uppercase;opacity:.6;font-size:.75rem;font-weight:600;position:absolute;top:2rem;right:3.2vw}
+.loader-stage{width:min(62vmin,25rem);aspect-ratio:1;place-items:center;display:grid;position:relative}
+.loader-ring{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
+.loader-ring circle{fill:none}
+.loader-track{stroke:#f2f0e926;stroke-width:.35}
+.loader-arc{stroke:var(--orange);stroke-width:.7;stroke-linecap:round;stroke-dasharray:289.03;transform:rotate(-90deg);transform-origin:50% 50%;transform-box:view-box}
+.loader-ring .loader-dot{fill:var(--orange)}
+.loader-count{font-family:var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-size:clamp(3.5rem,14vmin,8.5rem);line-height:1;position:relative}
+.loader-count small{font-family:var(--sans);letter-spacing:.05em;vertical-align:top;opacity:.55;margin-left:.15em;font-size:.2em}
+.loader-foot{letter-spacing:.1em;text-transform:uppercase;opacity:.6;justify-content:space-between;font-size:.72rem;font-weight:600;display:flex;position:absolute;bottom:4.4rem;left:3.2vw;right:3.2vw}
+.loader-bar{background:#f2f0e933;height:1px;position:absolute;bottom:3rem;left:3.2vw;right:3.2vw}
+.loader-bar i{background:var(--orange);transform-origin:0;width:100%;height:100%;display:block}
+.loader-foot{bottom:4.2rem}
+.loader-pct{position:absolute;right:3.2vw;bottom:4.2rem;font-family:var(--sans);font-weight:500;font-variant-numeric:tabular-nums;font-size:.8rem;letter-spacing:.04em;line-height:1.35;opacity:.8;white-space:nowrap;transition:opacity .45s ease}
+.loader.is-leaving .loader-pct{opacity:0}

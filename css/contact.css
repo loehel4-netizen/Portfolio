@@ -1,0 +1,68 @@
+footer.ft{position:relative;z-index:2;margin-top:-2.75rem;background:var(--paper);color:var(--ink);border-radius:2.75rem 2.75rem 0 0;padding:clamp(5rem,9vw,8rem) 3.2vw 0;overflow:hidden}
+.ft-top{display:grid;grid-template-columns:repeat(3,1fr);column-gap:3rem;align-items:center}
+.ft-top .ft-status{grid-column:1/span 2}
+.ft-top .ft-note{grid-column:3}
+.ft-status{display:flex;align-items:center;gap:.7rem}
+.ft-note{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+@keyframes ft-pulse{50%{transform:scale(1.9);opacity:.35}}
+.ft-hero[data-reveal]{opacity:1;transform:none;transition:none}
+.ft-hero{--t:clamp(3.6rem,10.5vw,11.5rem);display:grid;grid-template-columns:repeat(3,1fr);column-gap:3rem;align-items:end;margin-top:clamp(2.5rem,5vw,4.5rem)}
+.ft h2.ft-title{font-family:var(--serif);font-weight:400;font-size:var(--t);line-height:.93;letter-spacing:-.045em;margin:0;grid-column:1/span 2;white-space:nowrap}
+.ft-line{display:block}
+.ft-line--indent{margin-left:7vw}
+.ft-line--accent{margin-left:22vw;color:var(--orange);font-style:italic}
+.ft-title .char:hover{color:var(--orange);rotate:-7deg}
+.ft-line--accent .char:hover{color:var(--ink)}
+.ft-hero.is-visible .char{transform:none}
+.ft-intro{grid-column:3;max-width:22rem;margin-bottom:calc(var(--t)*.2);font-size:1.05rem;line-height:1.6;opacity:0;transition:opacity 1s var(--ease) .7s}
+.ft-hero.is-visible .ft-intro{opacity:1}
+.ft-cols{display:grid;grid-template-columns:repeat(3,1fr);column-gap:3rem;margin-top:clamp(4rem,7vw,6.5rem)}
+.ft-label{padding-bottom:1rem;border-bottom:1px solid var(--line);font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(23,23,18,.6)}
+.ft-mail{position:relative;display:inline-block;margin-top:1.3rem;font-family:var(--serif);font-size:clamp(1.9rem,3.4vw,3.6rem);letter-spacing:-.03em;line-height:1.15}
+.ft-mail .roll>span:last-child{color:var(--orange)}
+.ft-mail:after{content:"";position:absolute;left:0;bottom:-.1rem;width:100%;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:100%;transition:transform .5s var(--ease)}
+.ft-mail:hover:after{transform:scaleX(1);transform-origin:0}
+.ft-copy{display:inline-flex;align-items:center;margin-top:1.6rem;padding:.65rem 1.15rem;border:1px solid var(--ink);border-radius:5rem;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:background .3s ease,color .3s ease}
+.ft-copy:hover,.ft-copy.is-done{background:var(--ink);color:var(--paper)}
+.ft-links{display:flex;flex-direction:column}
+.ft-link{display:flex;justify-content:space-between;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--line);font-size:1.05rem;transition:padding .4s var(--ease),color .3s ease}
+.ft-link:hover{color:var(--orange);padding-left:.5rem}
+.ft-link .arrow{transition:transform .4s var(--ease)}
+.ft-link:hover .arrow--diagonal{transform:rotate(0)}
+.ft-based{margin-top:1.3rem;font-family:var(--serif);font-size:clamp(1.6rem,2.4vw,2.4rem);line-height:1.15;letter-spacing:-.02em}
+.ft-bottom{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:clamp(4rem,8vw,7rem);padding:1.4rem 0 1.6rem;border-top:1px solid var(--line);font-size:.8rem}
+.ft-up{display:inline-flex;align-items:center;gap:.9rem;font-weight:500}
+.ft-up-circle{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1px solid var(--ink);border-radius:50%;transition:background .3s ease,color .3s ease}
+.ft-up-circle .arrow{width:1rem;height:1rem;transform:rotate(-90deg)}
+.ft-up:hover .ft-up-circle{background:var(--ink);color:var(--paper)}
+@media (width<=800px){
+  footer.ft{margin-top:-2rem;border-radius:2rem 2rem 0 0;padding:4.5rem 1.25rem 0}
+  .ft-top{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
+  .ft h2.ft-title{font-size:clamp(3.4rem,17vw,6.5rem)}
+  .ft-line--indent{margin-left:0}
+  .ft-line--accent{margin-left:6vw}
+  .ft-hero{display:block}
+  .ft h2.ft-title{white-space:normal}
+  .ft-intro{max-width:none;margin:2rem 0 0}
+  .ft-cols{grid-template-columns:1fr;row-gap:2.5rem}
+}
+.ft-status{line-height:1}
+@media (hover:hover){
+  .ft-cols>.ft-mail-col:has(.ft-copy:hover) .ft-mail .roll>span:first-child{transform:translateY(-110%)}
+  .ft-cols>.ft-mail-col:has(.ft-copy:hover) .ft-mail .roll>span:last-child{transform:translateY(0)}
+  .ft-cols>.ft-mail-col:has(.ft-copy:hover) .ft-mail:after{transform:scaleX(1);transform-origin:0}
+}
+.ft-cols>.ft-mail-col:has(.ft-copy:focus-visible) .ft-mail .roll>span:first-child{transform:translateY(-110%)}
+.ft-cols>.ft-mail-col:has(.ft-copy:focus-visible) .ft-mail .roll>span:last-child{transform:translateY(0)}
+html[lang=vi] .ft-hero{--t:clamp(3.2rem,7.2vw,8.2rem)}
+@media (width>800px){
+  html[lang=vi] .ft-line--indent{margin-left:5vw}
+  html[lang=vi] .ft-line--accent{margin-left:10vw}
+}
+/* Vietnamese runs longer and wider than English: scale the About statement so it matches the EN footprint */
+/* Vietnamese footer headline: stop tone marks being clipped by the word mask and give the lines room */
+html[lang=vi] .ft h2.ft-title{line-height:1.25}
+html[lang=vi] .ft-title.split--mask .word{overflow:visible;clip-path:inset(-1em -.6em 0 -.6em)}
+@media (width<=800px){
+  html[lang=vi] .ft h2.ft-title{font-size:clamp(2.1rem,11.2vw,5.8rem)}
+}

@@ -1,0 +1,84 @@
+.hero{flex-direction:column;min-height:100svh;padding:clamp(9rem,16vh,12rem) 3.2vw 2.5rem;display:flex;position:relative;overflow:hidden}
+.hero-eyebrow{opacity:0;margin-left:.35rem}
+.is-ready .hero-eyebrow{animation:fade-up .9s .25s var(--ease) both}
+.hero h1{font-family:var(--serif);letter-spacing:-.045em;translate:0 calc(var(--hero,0) * -3.5rem);z-index:2;margin-top:auto;font-size:clamp(4.8rem,11.5vw,11rem);font-weight:400;line-height:.9;position:relative}
+.hero-line{white-space:nowrap;margin-top:-.12em;margin-bottom:-.18em;padding:.12em .14em .18em;display:block;overflow:hidden}
+.hero-line--indent{margin-left:12vw}
+.hero-line--accent{color:var(--orange);margin-left:27vw;font-style:italic}
+.hero-footer{opacity:0;justify-content:space-between;align-self:flex-end;align-items:flex-end;gap:3rem;width:min(38rem,50%);margin-top:1.5rem;display:flex}
+.is-ready .hero-footer{animation:fade-up 1s .9s var(--ease) both}
+.hero-footer p{max-width:26rem;font-size:clamp(.95rem,1.15vw,1.1rem);line-height:1.55}
+.round-link{border:1px solid var(--ink);height:4.5rem;transition:background .3s ease, color .3s ease, transform .4s var(--ease), translate .4s var(--ease);border-radius:50%;flex:none;justify-content:center;align-items:center;width:4.5rem;display:flex}
+.round-link:hover{background:var(--ink);color:var(--paper);transform:rotate(45deg)}
+.scroll-note{letter-spacing:.08em;opacity:0;text-transform:uppercase;transform-origin:0 100%;align-items:center;gap:.75rem;font-size:.75rem;display:flex;position:absolute;bottom:2.7rem;left:3.2vw;transform:rotate(-90deg)translateY(100%)}
+.is-ready .scroll-note{animation:1s 1.3s both fade-in}
+.scroll-note i{background:var(--ink);width:3rem;height:1px;position:relative;overflow:hidden}
+.scroll-note i:after{background:var(--paper);content:"";animation:2s ease-in-out infinite scroll-line;position:absolute;inset:0}
+.hero-orbit{height:45vw;translate:0 calc(var(--hero,0) * 9rem);width:45vw;position:absolute;top:-10vw;right:-13vw}
+.orbit-ring{transition:translate .9s var(--ease);translate:calc(var(--mx,0) * -2.2vw) calc(var(--my,0) * -2.2vw);border:1px solid #17171224;border-radius:50%;position:absolute;inset:0}
+.orbit-ring--inner{translate:calc(var(--mx,0) * 2.2vw) calc(var(--my,0) * 2.2vw);inset:16%}
+.orbit-dot{width:100%;height:100%;animation:14s linear infinite orbit;position:absolute}
+.orbit-dot:after{background:var(--orange);content:"";border-radius:50%;width:9px;height:9px;position:absolute;top:-5px;left:calc(50% - 4px)}
+.orbit-dot--reverse{animation-duration:9s;animation-direction:reverse}
+.orbit-dot--reverse:after{background:var(--ink);width:7px;height:7px}
+.hero-rings.art-rings{position:absolute;z-index:0;pointer-events:none;color:var(--ink);opacity:.3;width:min(34vw,32rem);height:min(34vw,32rem);right:12vw;top:20vh;transition:translate .9s var(--ease);translate:calc(var(--mx,0) * 2.5vw) calc(var(--my,0) * 2.5vw + var(--hero,0) * 9rem)}
+.hero-rings i{border-width:1px}
+@media (width<=800px){
+  .hero-rings.art-rings{width:72vw;height:72vw;right:-12vw;top:16vh}
+}
+.art-rings{width:min(32vw,30rem);height:min(32vw,30rem);position:relative}
+.art-rings i{inset:calc(var(--ring,0) * 8%);border:2px solid;border-radius:50%;animation:5s cubic-bezier(.4,0,.2,1) infinite alternate ring-breathe;position:absolute}
+.art-rings i:first-child{--ring:0}
+.art-rings i:nth-child(2){--ring:1;animation-delay:-.4s}
+.art-rings i:nth-child(3){--ring:2;animation-delay:-.8s}
+.art-rings i:nth-child(4){--ring:3;animation-delay:-1.2s}
+.art-rings i:nth-child(5){--ring:4;animation-delay:-1.6s}
+.art-rings i:nth-child(6){--ring:5;animation-delay:-2s}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes scroll-line{0%{transform:translate(-110%)}50%,to{transform:translate(110%)}}
+@keyframes ring-breathe{0%{transform:rotate(0)scale(1)}50%{border-radius:38% 62% 55% 45%}to{transform:rotate(90deg)scale(.82)}}
+@media (width<=800px){
+  .hero{min-height:770px;padding:8.5rem 1.25rem 2rem}
+  .hero h1{font-size:clamp(3.6rem,16.5vw,6.5rem);line-height:.92}
+  .hero-line--indent{margin-left:0}
+  .hero-line--accent{margin-left:4vw}
+  .hero-footer{align-self:stretch;width:100%}
+  .round-link{width:3.75rem;height:3.75rem}
+  .scroll-note{display:none}
+  .hero-orbit{width:85vw;height:85vw;top:-15vw;right:-35vw}
+  .art-rings{width:58vw;height:58vw}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-eyebrow,.hero-footer,.scroll-note{opacity:1}
+}
+.hr{position:relative}
+.hr-meta{position:absolute;top:-2.3rem;left:.35rem;display:flex;align-items:center;gap:.9rem;font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.1em;line-height:1;pointer-events:none}
+.hr-meta i{position:relative;display:block;width:3.5rem;height:1px;background:#8886;overflow:hidden}
+.hr-meta i:after{content:"";position:absolute;inset:0;background:var(--orange);transform-origin:0 50%;transform:scaleX(0);animation:hr-bar 4.85s linear forwards;animation-play-state:paused}
+.is-ready .hero .hr-meta i:after{animation-play-state:running}
+.hero .hr-in .char{animation:hr-up-in 1.15s var(--ease) calc(var(--i)*32ms + .1s) backwards;animation-play-state:paused}
+.is-ready .hero .hr-in .char{animation-play-state:running}
+.hero .hr-in .hero-line[data-dir=d] .char{animation-name:hr-down-in}
+.hero .hr-out .char{animation:hr-up-out .7s var(--ease-io) calc(var(--i)*18ms) forwards}
+.hero .hr-out .hero-line[data-dir=d] .char{animation-name:hr-down-out}
+@keyframes hr-up-in{from{transform:translateY(115%) rotate(9deg);opacity:0;filter:blur(10px)}to{transform:none;opacity:1;filter:blur(0)}}
+@keyframes hr-down-in{from{transform:translateY(-115%) rotate(-9deg);opacity:0;filter:blur(10px)}to{transform:none;opacity:1;filter:blur(0)}}
+@keyframes hr-up-out{to{transform:translateY(-115%) rotate(-9deg);opacity:0;filter:blur(10px)}}
+@keyframes hr-down-out{to{transform:translateY(115%) rotate(9deg);opacity:0;filter:blur(10px)}}
+@keyframes hr-bar{to{transform:scaleX(1)}}
+.round-link .arrow{transition:transform .7s var(--ease)}
+.round-link:hover{transform:none}
+.round-link:hover .arrow{transform:rotate(90deg)}
+/* Hero headline: each line is only as wide as its text, so only the text reacts to hover */
+/* Performance: these values are set directly on the elements that use them */
+@property --hero{syntax:"*";inherits:false}
+@property --mx{syntax:"*";inherits:false}
+@property --my{syntax:"*";inherits:false}
+/* Performance: pause looping hero decorations while the hero is off screen */
+.hero.is-off .orbit-dot,.hero.is-off .scroll-note i:after{animation-play-state:paused}
+.hero-line{width:fit-content;max-width:100%;transition:translate .5s var(--ease)}
+html[lang=vi] .hero h1{font-size:max(3.2rem,min(clamp(4.2rem,10.2vw,9.8rem),calc((100vh - 352px) / 3.06)))}
+html[lang=vi] .hero-line{padding-top:.3em;margin-top:-.3em}
+@media (width<=800px){
+  html[lang=vi] .hero h1{font-size:clamp(3.2rem,14.5vw,5.8rem)}
+}
